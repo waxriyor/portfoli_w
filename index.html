@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuxratov Shahriyor — Portfolio</title>
+
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <!-- TAILWIND CSS: O'ZINGIZ SHU YERGA ULANG (CDN yoki build CSS faylingizni) -->
+  <!-- Misol: <script src="https://cdn.tailwindcss.com"></script> -->
+  <!-- Yoki:  <link rel="stylesheet" href="output.css" /> -->
+
+  <!-- Google Fonts: Inter + Cormorant Garamond + Alex Brush -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --lime: #a3e635;
+      --bg-dark: #050505;
+      --bg-light: #f4f6f0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f5f5f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Light Mode (Dark mode o'chirilganda) */
+    html:not(.dark) body {
+      background-color: var(--bg-light);
+      color: #0d110c;
+    }
+
+    html:not(.dark) header {
+      background-color: rgba(244, 246, 240, 0.85);
+      border-color: rgba(13, 17, 12, 0.12);
+    }
+
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(13, 17, 12, 0.14);
+      color: #0d110c;
+    }
+
+    html:not(.dark) .text-neutral-100,
+    html:not(.dark) .text-white {
+      color: #0d110c !important;
+    }
+
+    html:not(.dark) .text-neutral-300,
+    html:not(.dark) .text-neutral-400 {
+      color: #3f4a3c !important;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        cursor: auto;
+        padding-bottom: 88px;
+      }
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script-numen {
+      font-family: 'Alex Brush', cursive;
+    }
+
+    /* 4-QADAM: Yashil imzo preloader (video_3.mp4 uslubida) */
+    #signaturePreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #signaturePreloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sig-path {
+      stroke: #a3e635;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      filter: drop-shadow(0 0 14px rgba(163, 230, 53, 0.75));
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawSignature 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawSignature {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Kursordagi yashil sharikcha */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--lime);
+      box-shadow: 0 0 18px rgba(163, 230, 53, 0.85);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, background 0.22s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(163, 230, 53, 0.55);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.28s ease, height 0.28s ease;
+    }
+
+    .cursor-dot.hovering {
+      width: 44px;
+      height: 44px;
+      background: rgba(163, 230, 53, 0.25);
+      mix-blend-mode: normal;
+    }
+
+    /* Blur 25px box */
+    .glass-card {
+      background: rgba(18, 18, 20, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* 3-QADAM: video_2.mp4 uslubidagi lamella / rasm animatsiyasi */
+    .slat-media {
+      position: relative;
+      overflow: hidden;
+      background: #0b0d0a;
+    }
+
+    .slat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    .slat-overlay {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 5, 5, 0.58) 0px,
+        rgba(5, 5, 5, 0.58) 6px,
+        transparent 6px,
+        transparent 16px
+      );
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .group:hover .slat-overlay,
+    .slat-media.is-active .slat-overlay {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .group:hover .slat-media img,
+    .slat-media.is-active img {
+      transform: scale(1.06);
+      filter: contrast(1.12) brightness(1.08) drop-shadow(0 0 18px rgba(163, 230, 53, 0.25));
+    }
+
+    /* Skaner portret */
+    .portrait-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-img {
+      filter: grayscale(100%) contrast(1.1) brightness(0.88);
+      transition: filter 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portrait-wrap:hover .portrait-img {
+      filter: grayscale(0%) contrast(1.06) brightness(1.16) drop-shadow(0 0 28px rgba(163, 230, 53, 0.35));
+      transform: scale(1.03);
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #a3e635, transparent);
+      box-shadow: 0 0 16px #a3e635;
+      animation: scanMove 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 4%; opacity: 0.2; }
+      50% { top: 94%; opacity: 0.95; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-anim {
+      transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .text-anim:hover {
+      color: var(--lime);
+      text-shadow: 0 0 22px rgba(163, 230, 53, 0.55);
+      transform: translateX(6px);
+    }
+
+    .project-card {
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(163, 230, 53, 0.7);
+      box-shadow: 0 16px 40px rgba(163, 230, 53, 0.14);
+    }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 3.5rem;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-word {
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(163, 230, 53, 0.35);
+      transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .marquee-word:hover {
+      color: var(--lime);
+      -webkit-text-stroke-color: var(--lime);
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-neutral-100 antialiased selection:bg-lime-400 selection:text-black">
+
+  <!-- 4-QADAM: YASHIL IMZO PRELOADER -->
+  <div id="signaturePreloader" aria-hidden="true">
+    <svg width="360" height="120" viewBox="0 0 360 120" fill="none">
+      <path
+        class="sig-path"
+        d="M18 86 C45 20, 74 18, 66 84 C62 108, 92 42, 128 68 C150 84, 158 34, 184 74 C198 95, 224 46, 255 69 C280 86, 310 52, 342 66 M10 74 C120 62, 240 60, 350 72"
+      />
+    </svg>
+    <span class="font-mono text-xs tracking-[0.28em] text-lime-400 uppercase">Shuxratov Shahriyor</span>
+  </div>
+
+  <!-- KURSORDAGI YASHIL SHARIKCHA -->
+  <div class="cursor-dot hidden md:block" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring hidden md:block" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- HEADER + DARK MODE + TIL ALMASHTIRGICH -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/75 backdrop-blur-2xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-10">
+      <a href="#hero" class="hoverable flex items-center gap-2 text-lg font-bold tracking-wider uppercase">
+        <span class="h-2.5 w-2.5 rounded-full bg-lime-400 shadow-[0_0_12px_#a3e635]"></span>
+        <span>Waxriyor<span class="text-lime-400">.</span></span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm text-neutral-300 md:flex">
+        <li><a href="#hero" class="hoverable transition hover:text-lime-400" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="#projects" class="hoverable transition hover:text-lime-400" data-i18n="nav_projects">Loyihalar</a></li>
+        <li><a href="#esports" class="hoverable transition hover:text-lime-400" data-i18n="nav_esports">Kibersport</a></li>
+        <li><a href="#globe-section" class="hoverable transition hover:text-lime-400" data-i18n="nav_globe">Globus</a></li>
+        <li><a href="#contact" class="hoverable transition hover:text-lime-400" data-i18n="nav_contact">Aloqa</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <!-- 1-QADAM: DARK MODE TUGMASI -->
+        <button
+          type="button"
+          id="themeToggle"
+          class="hoverable rounded-full border border-lime-400/40 bg-lime-400/10 px-3 py-1.5 text-xs font-bold text-lime-300 transition hover:bg-lime-400 hover:text-black"
+          aria-label="Dark Mode almashtirgich"
+        >
+          🌙 Dark
+        </button>
+
+        <!-- UZ | RU | EN -->
+        <div class="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1 backdrop-blur-xl" role="group" aria-label="Til almashtirgich">
+          <button type="button" data-lang="uz" class="lang-btn hoverable rounded-full bg-lime-400 px-3 py-1 text-xs font-bold text-black transition">UZ</button>
+          <button type="button" data-lang="ru" class="lang-btn hoverable rounded-full px-3 py-1 text-xs font-bold text-neutral-300 transition hover:text-white">RU</button>
+          <button type="button" data-lang="en" class="lang-btn hoverable rounded-full px-3 py-1 text-xs font-bold text-neutral-300 transition hover:text-white">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MOBIL PASTKI IKONKA NAVBAR -->
+  <nav class="fixed bottom-3 left-3 right-3 z-50 flex items-center justify-around rounded-2xl border border-white/15 bg-neutral-950/90 px-2 py-2.5 backdrop-blur-2xl md:hidden" aria-label="Mobil navigatsiya">
+    <a href="#hero" class="flex flex-col items-center gap-1 text-[10px] text-lime-400">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span data-i18n="nav_home">Bosh</span>
+    </a>
+    <a href="#projects" class="flex flex-col items-center gap-1 text-[10px] text-neutral-400">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="nav_projects">Loyihalar</span>
+    </a>
+    <a href="#esports" class="flex flex-col items-center gap-1 text-[10px] text-neutral-400">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M8 12h4m-2-2v4m6-1h.01"/></svg>
+      <span data-i18n="nav_esports">Kibersport</span>
+    </a>
+    <a href="#contact" class="flex flex-col items-center gap-1 text-[10px] text-neutral-400">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-i18n="nav_contact">Aloqa</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="mx-auto grid min-h-[84vh] max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 md:grid-cols-12 md:px-10">
+      <div class="reveal md:col-span-7">
+        <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-lime-300 uppercase">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-400"></span>
+          <span data-i18n="hero_role">Frontend Developer • 10-sinf</span>
+        </span>
+
+        <h1 class="font-script-numen text-anim hoverable text-6xl leading-none text-white sm:text-7xl md:text-8xl lg:text-9xl">
+          Shuxratov Shahriyor
+        </h1>
+        <h2 class="mt-2 text-xl font-light tracking-tight text-neutral-300 sm:text-3xl" data-i18n="hero_sub">
+          Shuxratov Shahriyor Sardorovich — Frontend, Sport & Kibersport
+        </h2>
+
+        <p class="mt-6 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base" data-i18n="hero_desc">
+          10-sinf o‘quvchisiman. 7 yildan beri milliy kurash va dzyudo bilan shug‘ullanaman, frontend dasturlash va kibersport (Counter-Strike 2, World of Tanks) yo‘nalishlarida faolman.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#projects" class="hoverable rounded-full bg-lime-400 px-7 py-3 text-sm font-bold text-black transition hover:scale-105 hover:shadow-[0_0_25px_rgba(163,230,53,0.45)]" data-i18n="btn_view_work">
+            Loyihalarni ko‘rish
+          </a>
+          <a href="#globe-section" class="hoverable rounded-full border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xl transition hover:border-lime-400 hover:text-lime-400" data-i18n="btn_globe">
+            Globus ko‘rinishi
+          </a>
+        </div>
+      </div>
+
+      <!-- 1-RASM: Portret -->
+      <div class="reveal md:col-span-5">
+        <div class="portrait-wrap hoverable glass-card relative mx-auto aspect-[4/5] max-w-md rounded-3xl p-2">
+          <div class="scan-line"></div>
+          <img
+            id="heroPortrait"
+            src="photo_2026-12-21_17-21-41_2.png"
+            alt="Shuxratov Shahriyor portreti"
+            class="portrait-img h-full w-full rounded-2xl object-cover object-top"
+            onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+          />
+          <div id="portraitFallback" class="hidden flex h-full w-full flex-col items-center justify-center rounded-2xl border border-dashed border-lime-400/30 bg-neutral-950/90 p-6 text-center">
+            <span class="font-mono text-xs tracking-widest text-lime-400">1-RASM JOYI</span>
+            <p class="mt-2 text-xs text-neutral-400">
+              <code></code> faylini shu papkaga joylang
+            </p>
+          </div>
+          <div class="pointer-events-none absolute bottom-5 left-5 rounded-full border border-lime-400/40 bg-black/70 px-3 py-1 text-[11px] font-mono tracking-widest text-lime-300">
+            SCAN // ACTIVE
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — FRONTEND LOYIHALAR (3-QADAM: video_2.mp4 lamella animatsiyasi) -->
+    <section id="projects" class="mx-auto max-w-7xl px-4 py-20 md:px-10">
+      <div class="reveal mb-12 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-lime-400">01 // SELECTED WORK</span>
+          <h2 class="font-serif-luxury mt-2 text-4xl font-bold text-white sm:text-5xl" data-i18n="sec_projects">
+            Frontend Kursidagi Loyihalarim
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-neutral-400" data-i18n="sec_projects_desc">
+          Kursor olib kelinganda lamella kesimi va yorishish effekti ishga tushadi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <a href="https://waxriyor.github.io/gatjetpro/" target="_blank" rel="noopener" class="project-card hoverable glass-card reveal group flex flex-col justify-between rounded-3xl p-5">
+          <div>
+            <div class="slat-media mb-4 h-44 rounded-2xl border border-dashed border-lime-400/30">
+              <!-- GATJETPRO RASMI -->
+              <img src="img/gadjet.jpg" alt="Gatjetpro preview" />
+              <div class="slat-overlay"></div>
+            </div>
+            <span class="text-[11px] font-mono tracking-widest text-lime-400">01 • E-COMMERCE</span>
+            <h3 class="font-serif-luxury mt-1 text-3xl font-bold text-white transition group-hover:text-lime-400">Gatjetpro</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-i18n="proj1_desc">
+              Zamonaviy smartfonlar va gadjetlar uchun responsiv, blur effektli onlayn do‘kon.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-neutral-300 group-hover:text-lime-400">
+            <span>waxriyor.github.io/gatjetpro</span>
+            <span>↗</span>
+          </div>
+        </a>
+
+        <a href="https://waxriyor.github.io/flowerchi/" target="_blank" rel="noopener" class="project-card hoverable glass-card reveal group flex flex-col justify-between rounded-3xl p-5">
+          <div>
+            <div class="slat-media mb-4 h-44 rounded-2xl border border-dashed border-lime-400/30">
+              <!-- FLOWERCHI RASMI -->
+              <img src="img/flower.jpg" alt="Flowerchi preview" />
+              <div class="slat-overlay"></div>
+            </div>
+            <span class="text-[11px] font-mono tracking-widest text-lime-400">02 • STOREFRONT</span>
+            <h3 class="font-serif-luxury mt-1 text-3xl font-bold text-white transition group-hover:text-lime-400">Flowerchi</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-i18n="proj2_desc">
+              Gullar do‘koni veb-sahifasi: karusel, scroll animatsiyalar va ko‘p tilli interfeys.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-neutral-300 group-hover:text-lime-400">
+            <span>waxriyor.github.io/flowerchi</span>
+            <span>↗</span>
+          </div>
+        </a>
+
+        <a href="https://waxriyor.github.io/navbarchi_/" target="_blank" rel="noopener" class="project-card hoverable glass-card reveal group flex flex-col justify-between rounded-3xl p-5">
+          <div>
+            <div class="slat-media mb-4 h-44 rounded-2xl border border-dashed border-lime-400/30">
+              <!-- NAVBARCHI RASMI -->
+              <img src="img/nav.jpg" alt="Navbarchi preview" />
+              <div class="slat-overlay"></div>
+            </div>
+            <span class="text-[11px] font-mono tracking-widest text-lime-400">03 • UI SYSTEM</span>
+            <h3 class="font-serif-luxury mt-1 text-3xl font-bold text-white transition group-hover:text-lime-400">Navbarchi</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-i18n="proj3_desc">
+              Interaktiv navigatsiya paneli va zamonaviy UI komponentlar to‘plami.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-neutral-300 group-hover:text-lime-400">
+            <span>waxriyor.github.io/navbarchi_</span>
+            <span>↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 — KIBERSPORT & HOBBILAR (video_2.mp4 lamella animatsiyasi bilan) -->
+    <section id="esports" class="mx-auto max-w-7xl px-4 py-16 md:px-10">
+      <div class="reveal glass-card mb-10 rounded-3xl p-8 md:p-12">
+        <span class="font-mono text-xs tracking-widest text-lime-400">02 // PROFILE, SPORT & HOBBIES</span>
+        <h2 class="font-script-numen text-anim mt-3 text-5xl text-white sm:text-7xl">
+          Shuxratov Shahriyor Sardorovich
+        </h2>
+        <p class="mt-4 max-w-3xl font-serif-luxury text-2xl leading-relaxed text-neutral-200 sm:text-3xl" data-i18n="about_text">
+          10-sinf o‘quvchisiman. 7 yildan beri milliy kurash va dzyudo bilan shug‘ullanaman; bo‘sh vaqtimda frontend va kibersport (Counter-Strike 2, World of Tanks) bilan shug‘ullanaman.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="project-card hoverable glass-card reveal group overflow-hidden rounded-3xl">
+          <div class="slat-media h-56 border-b border-white/10">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/apps/csgo/images/csgo_react/social/cs2.jpg"
+              alt="Counter-Strike 2 kibersport"
+            />
+            <div class="slat-overlay"></div>
+          </div>
+          <div class="p-6">
+            <span class="font-mono text-xs tracking-widest text-lime-400">ESPORTS // TACTICAL FPS</span>
+            <h3 class="font-serif-luxury mt-1 text-3xl font-bold text-white">Counter-Strike 2</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-i18n="cs2_desc">
+              Jamoaviy koordinatsiya, ekonomika boshqaruvi, aim aniqligi va raund oxiridagi sovuqqon qarorlar.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card hoverable glass-card reveal group overflow-hidden rounded-3xl">
+          <div class="slat-media h-56 border-b border-white/10">
+            <img
+              src="img/World of Tanks.jpg"
+              alt="World of Tanks kibersport"
+            />
+            <div class="slat-overlay"></div>
+          </div>
+          <div class="p-6">
+            <span class="font-mono text-xs tracking-widest text-lime-400">ESPORTS // ARMORED STRATEGY</span>
+            <h3 class="font-serif-luxury mt-1 text-3xl font-bold text-white">World of Tanks</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-i18n="wot_desc">
+              Xarita nazorati, pozitsion taktika, texnika xususiyatlarini tahlil qilish va komanda bilan hamkorlik.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2-QADAM: FOOTER'DAN OLDINGI NUQTALI YER SAYYORASI (video_1.mp4 uslubida) -->
+    <section id="globe-section" class="mx-auto max-w-7xl px-4 py-20 md:px-10">
+      <div class="reveal glass-card grid grid-cols-1 items-center gap-10 rounded-3xl p-8 md:grid-cols-12 md:p-12">
+        <div class="md:col-span-6">
+          <span class="font-mono text-xs tracking-widest text-lime-400">[ JOURNEY ] • URGENCH → GLOBAL</span>
+          <div id="globeDistance" class="mt-3 font-mono text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
+            0 KM
+          </div>
+          <p class="mt-4 max-w-md text-sm text-neutral-400" data-i18n="globe_desc">
+            Xorazm (Urganch)dan boshlangan frontend, milliy kurash, dzyudo va kibersport yo‘li dunyo miqyosidagi loyihalar sari harakatlanmoqda.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <button type="button" id="globeReplayBtn" class="hoverable rounded-full border border-lime-400/50 bg-lime-400/10 px-4 py-2 text-xs font-bold text-lime-300 transition hover:bg-lime-400 hover:text-black">
+              ↻ Yo‘nalishni qayta o‘ynatish
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center md:col-span-6">
+          <canvas id="dotGlobeCanvas" width="380" height="380" class="max-w-full rounded-2xl"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALOQA & QR KOD -->
+    <section id="contact" class="mx-auto max-w-7xl px-4 py-16 md:px-10">
+      <div class="reveal grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <span class="font-mono text-xs tracking-widest text-lime-400">03 // LET'S CONNECT</span>
+          <h2 class="font-serif-luxury mt-2 text-4xl font-bold text-white sm:text-6xl" data-i18n="sec_contact_title">
+            Hamkorlik va Aloqa
+          </h2>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="https://t.me/sh_shaxriyor" target="_blank" rel="noopener" class="hoverable glass-card inline-flex items-center gap-3 rounded-2xl px-6 py-4 text-sm font-semibold text-white transition hover:border-lime-400 hover:text-lime-400">
+              <span>Telegram</span>
+              <span class="text-neutral-400">@sh_shaxriyor</span>
+            </a>
+            <a href="https://www.instagram.com/waxriy0r_?bqrl=MW51YWU3aW5xa3NmZg==" target="_blank" rel="noopener" class="hoverable glass-card inline-flex items-center gap-3 rounded-2xl px-6 py-4 text-sm font-semibold text-white transition hover:border-lime-400 hover:text-lime-400">
+              <span>Instagram</span>
+              <span class="text-neutral-400">@waxriy0r_</span>
+            </a>
+            <a href="https://s.team/p/kcmm-jbrh/WKJJJDDP" target="_blank" rel="noopener" class="hoverable glass-card inline-flex items-center gap-3 rounded-2xl px-6 py-4 text-sm font-semibold text-white transition hover:border-lime-400 hover:text-lime-400">
+              <span>Steam</span>
+              <span class="text-neutral-400">Profile ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <a href="https://www.instagram.com/waxriy0r_?bqrl=MW51YWU3aW5xa3NmZg==" target="_blank" rel="noopener" class="hoverable glass-card mx-auto block max-w-xs rounded-3xl p-4 text-center transition hover:border-lime-400">
+            <img
+              src="img/photo_2026-12-21_17-55-53.jpg"
+              alt="Instagram QR Code @waxriy0r_"
+              class="mx-auto w-full rounded-2xl object-cover"
+            />
+            <p class="mt-3 font-mono text-xs tracking-widest text-lime-400">@WAXRIYOR_</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 pt-14 pb-10">
+    <div class="overflow-hidden border-y border-white/10 py-5">
+      <div class="marquee-track">
+        <span class="marquee-word">MILLIY KURASH</span>
+        <span class="marquee-word">DZYUDO 7Y</span>
+        <span class="marquee-word">COUNTER-STRIKE 2</span>
+        <span class="marquee-word">WORLD OF TANKS</span>
+        <span class="marquee-word">FRONTEND DEV</span>
+        <span class="marquee-word">MILLIY KURASH</span>
+        <span class="marquee-word">DZYUDO 7Y</span>
+        <span class="marquee-word">COUNTER-STRIKE 2</span>
+        <span class="marquee-word">WORLD OF TANKS</span>
+        <span class="marquee-word">FRONTEND DEV</span>
+      </div>
+    </div>
+
+<!-- 07 // OUTRO (Rasmdagi blok) -->
+    <div class="mx-auto mt-14 max-w-7xl px-4 md:px-10">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs tracking-widest text-lime-400">07 // OUTRO</span>
+          <h2 class="mt-2 text-5xl font-black tracking-tighter text-white uppercase sm:text-7xl">
+            LET’S BUILD <span class="text-lime-400">GREAT</span>
+          </h2>
+
+          <div class="glass-card mt-6 rounded-2xl p-5">
+            <p id="quoteText" class="text-sm text-neutral-200 sm:text-base">
+              “Shuxratov Shahriyor Sardorovich — 10-sinf, frontend va sport uyg‘unligi.”
+            </p>
+            <div class="mt-4 flex items-center justify-between gap-4">
+              <div class="flex gap-2">
+                <span class="quote-bar h-1 w-10 rounded-full bg-white/20"></span>
+                <span class="quote-bar h-1 w-10 rounded-full bg-white/20"></span>
+                <span class="quote-bar h-1 w-10 rounded-full bg-lime-400"></span>
+              </div>
+              <button type="button" id="quoteToggle" class="hoverable rounded-full border border-lime-400/50 px-4 py-1 text-xs font-semibold text-lime-400 transition hover:bg-lime-400 hover:text-black">
+                Pause
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center lg:col-span-5 lg:justify-end">
+          <a href="#hero" id="magneticBtn" class="hoverable flex h-36 w-36 flex-col items-center justify-center rounded-full bg-lime-400 text-center text-xs font-extrabold tracking-wider text-black uppercase shadow-[0_0_40px_rgba(163,230,53,0.35)] transition-transform duration-150">
+            <span>BACK TO</span>
+            <span class="mt-1 text-sm">TOP ↑</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-neutral-500 sm:flex-row md:px-10">
+      <p>Shuxratov Shahriyor Sardorovich • <span data-i18n="footer_rights">Barcha huquqlar himoyalangan</span></p>
+      <a href="#hero" class="hoverable text-lime-400 transition hover:underline">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
